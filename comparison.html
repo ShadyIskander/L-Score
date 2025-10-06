@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L-Score - Comparison</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+        :root {
+            --primary: #0a0e1a;
+            --secondary: #111827;
+            --accent: #10b981;
+            --accent-light: #34d399;
+            --accent-dark: #059669;
+            --cyan: #06b6d4;
+            --cyan-light: #22d3ee;
+            --orange: #f97316;
+            --orange-light: #fb923c;
+            --purple: #a855f7;
+            --purple-light: #c084fc;
+            --text-primary: #f9fafb;
+            --text-secondary: #d1d5db;
+            --text-muted: #9ca3af;
+            --card-bg: rgba(17, 24, 39, 0.7);
+            --card-border: rgba(16, 185, 129, 0.2);
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.4);
+            --shadow-glow: 0 0 40px rgba(16, 185, 129, 0.3);
+            --radius-sm: 12px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0a0e1a 0%, #111827 50%, #1f2937 100%);
+            background-attachment: fixed;
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(16, 185, 129, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(6, 182, 212, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(249, 115, 22, 0.06) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px 80px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header h1 {
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            background: linear-gradient(135deg, var(--accent-light) 0%, var(--cyan-light) 50%, var(--orange) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+            filter: drop-shadow(0 4px 12px rgba(16, 185, 129, 0.4));
+        }
+
+        .header p {
+            font-size: clamp(0.95rem, 2.5vw, 1.2rem);
+            color: var(--text-secondary);
+            font-weight: 300;
+            letter-spacing: 0.02em;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .person-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            border: 1px solid var(--card-border);
+            box-shadow: var(--shadow-md);
+            animation: fadeInUp 0.8s ease backwards;
+        }
+
+        .person-card:nth-child(1) {
+            animation-delay: 0.2s;
+        }
+
+        .person-card:nth-child(2) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .person-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 28px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .person-number {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .person-card:nth-child(1) .person-number {
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            box-shadow: 0 4px 16px rgba(16, 185, 129, 0.4);
+        }
+
+        .person-card:nth-child(2) .person-number {
+            background: linear-gradient(135deg, var(--cyan), var(--cyan-light));
+            box-shadow: 0 4px 16px rgba(6, 182, 212, 0.4);
+        }
+
+        .name-input {
+            flex: 1;
+            padding: 12px 18px;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: var(--radius-sm);
+            background: rgba(10, 14, 26, 0.8);
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            transition: var(--transition);
+        }
+
+        .name-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+        }
+
+        .name-input::placeholder {
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .category {
+            margin-bottom: 28px;
+        }
+
+        .category-label {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .emoji {
+            font-size: 1.3rem;
+        }
+
+        .slider-container {
+            position: relative;
+            padding: 8px 0;
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 6px;
+            border-radius: 10px;
+            background: linear-gradient(90deg, 
+                rgba(16, 185, 129, 0.3) 0%, 
+                rgba(6, 182, 212, 0.3) 50%, 
+                rgba(249, 115, 22, 0.3) 100%);
+            outline: none;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .slider:hover {
+            background: linear-gradient(90deg, 
+                rgba(16, 185, 129, 0.5) 0%, 
+                rgba(6, 182, 212, 0.5) 50%, 
+                rgba(249, 115, 22, 0.5) 100%);
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            border: 2px solid white;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(16, 185, 129, 0.4);
+            transition: var(--transition);
+        }
+
+        .slider::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+            box-shadow: 0 4px 16px rgba(16, 185, 129, 0.6);
+        }
+
+        .slider::-moz-range-thumb {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            border: 2px solid white;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(16, 185, 129, 0.4);
+        }
+
+        .score-label {
+            text-align: center;
+            margin-top: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--accent-light);
+        }
+
+        .compare-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-size: 1.2rem;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            box-shadow: 0 4px 20px rgba(16, 185, 129, 0.4);
+            transition: var(--transition);
+            margin-bottom: 40px;
+        }
+
+        .compare-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 28px rgba(16, 185, 129, 0.6);
+        }
+
+        .compare-btn:active {
+            transform: translateY(0);
+        }
+
+        .results {
+            display: none;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .results.show {
+            display: block;
+        }
+
+        .winner-banner {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2) 0%, rgba(6, 182, 212, 0.15) 100%);
+            backdrop-filter: blur(20px);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            text-align: center;
+            border: 2px solid var(--accent);
+            box-shadow: var(--shadow-lg), var(--shadow-glow);
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .winner-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .winner-banner > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .winner-banner h2 {
+            font-size: 1.2rem;
+            color: var(--accent-light);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        .winner-name {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-light), var(--cyan-light), var(--orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 4px 16px rgba(16, 185, 129, 0.5));
+        }
+
+        .winner-score {
+            font-size: 1.4rem;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .winner-score span {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-light);
+        }
+
+        .score-difference {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.2);
+            padding: 8px 20px;
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+            color: var(--accent-light);
+            font-weight: 600;
+        }
+
+        .category-comparison {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            border: 1px solid var(--card-border);
+            box-shadow: var(--shadow-md);
+            margin-bottom: 32px;
+        }
+
+        .category-comparison h3 {
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            margin-bottom: 28px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .comparison-item {
+            margin-bottom: 32px;
+            padding-bottom: 28px;
+            border-bottom: 1px solid rgba(16, 185, 129, 0.1);
+        }
+
+        .comparison-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .comparison-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .comparison-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .category-winner {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--accent-light);
+            background: rgba(16, 185, 129, 0.15);
+            padding: 6px 16px;
+            border-radius: var(--radius-sm);
+        }
+
+        .comparison-bars {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .bar-container {
+            flex: 1;
+        }
+
+        .bar-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .bar-name {
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .bar-score {
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .bar-container:nth-child(1) .bar-score {
+            color: var(--accent-light);
+        }
+
+        .bar-container:nth-child(2) .bar-score {
+            color: var(--cyan-light);
+        }
+
+        .bar-bg {
+            height: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 1s ease;
+            box-shadow: 0 0 10px currentColor;
+        }
+
+        .bar-container:nth-child(1) .bar-fill {
+            background: linear-gradient(90deg, var(--accent-dark), var(--accent-light));
+        }
+
+        .bar-container:nth-child(2) .bar-fill {
+            background: linear-gradient(90deg, var(--cyan), var(--cyan-light));
+        }
+
+        .analysis-section {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            border: 1px solid var(--card-border);
+            box-shadow: var(--shadow-md);
+        }
+
+        .analysis-section h3 {
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+        }
+
+        .insight {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(6, 182, 212, 0.05) 100%);
+            border-left: 4px solid var(--accent);
+            padding: 20px;
+            border-radius: var(--radius-sm);
+            margin-bottom: 16px;
+            line-height: 1.7;
+        }
+
+        .insight:last-child {
+            margin-bottom: 0;
+        }
+
+        .insight-icon {
+            display: inline-block;
+            margin-right: 8px;
+            font-size: 1.2rem;
+        }
+
+        .insight strong {
+            color: var(--accent-light);
+            font-weight: 600;
+        }
+
+        .reset-section {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .reset-btn {
+            padding: 14px 36px;
+            background: linear-gradient(135deg, var(--orange), var(--orange-light));
+            color: white;
+            border: none;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: 1.05rem;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            box-shadow: 0 4px 16px rgba(249, 115, 22, 0.4);
+            transition: var(--transition);
+        }
+
+        .reset-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(249, 115, 22, 0.6);
+        }
+
+        @media (max-width: 968px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .comparison-bars {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 24px 16px 60px;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .person-card {
+                padding: 24px 20px;
+            }
+
+            .winner-banner {
+                padding: 28px 20px;
+            }
+
+            .winner-name {
+                font-size: 2.2rem;
+            }
+
+            .category-comparison, .analysis-section {
+                padding: 24px 20px;
+            }
+
+            .comparison-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⚡ L-Score - Comparison</h1>
+            <p>Side-by-side character analysis</p>
+        </div>
+
+        <div class="comparison-grid">
+            <div class="person-card">
+                <div class="person-header">
+                    <div class="person-number">1</div>
+                    <input type="text" class="name-input" id="name1" placeholder="Enter first name...">
+                </div>
+
+                <div class="category">
+                    <div class="category-label">
+                        <span class="emoji">👨‍👩‍👧‍👦</span>
+                        <span>Family Bond</span>
+                    </div>
+                    <div class="slider-container">
+                        <input type="range" class="slider" id="family1" min="1" max="10" value="5">
+                    </div>
+                    <div class="score-label" id="familyScore1">5</div>
+                </div>
+
+                <div class="category">
+                    <div class="category-label">
+                        <span class="emoji">👫</span>
+                        <span>Friendship Circle</span>
+                    </div>
+                    <div class="slider-container">
+                        <input type="range" class="slider" id="friends1" min="1" max="10" value="5">
+                    </div>
+                    <div class="score-label" id="friendsScore1">5</div>
+                </div>
+
+                <div class="category">
+                    <div class="category-label">
+                        <span class="emoji">✨</span>
+                        <span>Physical Beauty</span>
+                    </div>
+                    <div class="slider-container">
+                        <input type="range" class="slider" id="looks1" min="1" max="10" value="5">
+                    </div>
+                    <div class="score-label" id="looksScore1">5</div>
+                </div>
+
+                <div class="category">
+                    <div class="category-label">
+                        <span class="emoji">💝</span>
+                        <span>Inner Beauty</span>
+                    </div>
+                    <div class="slider-container">
+                        <input type="range" class="slider" id="personality1" min="1" max="10" value="5">
+                    </div>
+                    <div class="score-label" id="personalityScore1">5</div>
+                </div>
+
+                <div class="category">
+                    <div class="category-label">
+                        <span class="emoji">🙏</span>
+                        <span>Faith & Spirituality</span>
+                    </div>
+                    <div class="slider-container">
+                        <input type="range" class="slider" id="god1" min="1" max="10" value="5">
+                    </div>
+                    <div class="score-label" id="godScore1">5</div>
+                </div>
+            </div>
+
+            <div class="person-card">
+                <div class="person-header">
+                    <div class="person-number">2</div>
+                    <input type="text" class="name-input" id="name2" placeholder="Enter second name...">
+                </div>
+
+                <div class="category">
+                    <div class="category-label">
+                        <span class="emoji">👨‍👩‍👧‍👦</span>
+                        <span>Family Bond</span>
+                    </div>
+                    <div class="slider-container">
+                        <input type="range" class="slider" id="family2" min="1" max="10" value="5">
+                    </div>
+                    <div class="score-label" id="familyScore2">5</div>
+                </div>
+
+                <div class="category">
+                    <div class="category-label">
+                        <span class="emoji">👫</span>
+                        <span>Friendship Circle</span>
+                    </div>
+                    <div class="slider-container">
+                        <input type="range" class="slider" id="friends2" min="1" max="10" value="5">
+                    </div>
+                    <div class="score-label" id="friendsScore2">5</div>
+                </div>
+
+                <div class="category">
+                    <div class="category-label">
+                        <span class="emoji">✨</span>
+                        <span>Physical Beauty</span>
+                    </div>
+                    <div class="slider-container">
+                        <input type="range" class="slider" id="looks2" min="1" max="10" value="5">
+                    </div>
+                    <div class="score-label" id="looksScore2">5</div>
+                </div>
+
+                <div class="category">
+                    <div class="category-label">
+                        <span class="emoji">💝</span>
+                        <span>Inner Beauty</span>
+                    </div>
+                    <div class="slider-container">
+                        <input type="range" class="slider" id="personality2" min="1" max="10" value="5">
+                    </div>
+                    <div class="score-label" id="personalityScore2">5</div>
+                </div>
+
+                <div class="category">
+                    <div class="category-label">
+                        <span class="emoji">🙏</span>
+                        <span>Faith & Spirituality</span>
+                    </div>
+                    <div class="slider-container">
+                        <input type="range" class="slider" id="god2" min="1" max="10" value="5">
+                    </div>
+                    <div class="score-label" id="godScore2">5</div>
+                </div>
+            </div>
+        </div>
+
+        <button class="compare-btn" onclick="compareProfiles()">🔍 Compare Now</button>
+
+        <div class="results" id="results">
+            <div class="winner-banner">
+                <h2>🏆 Higher Overall Score</h2>
+                <div class="winner-name" id="winnerName">—</div>
+                <div class="winner-score">
+                    Total Score: <span id="winnerScore">0</span>/10
+                </div>
+                <div class="score-difference" id="scoreDiff">+0.0 points ahead</div>
+            </div>
+
+            <div class="category-comparison">
+                <h3>📊 Category Breakdown</h3>
+
+                <div class="comparison-item">
+                    <div class="comparison-header">
+                        <div class="comparison-title">
+                            <span class="emoji">👨‍👩‍👧‍👦</span>
+                            <span>Family Bond</span>
+                        </div>
+                        <div class="category-winner" id="familyWinner">—</div>
+                    </div>
+                    <div class="comparison-bars">
+                        <div class="bar-container">
+                            <div class="bar-label">
+                                <span class="bar-name" id="familyName1">Person 1</span>
+                                <span class="bar-score" id="familyBar1Score">5</span>
+                            </div>
+                            <div class="bar-bg">
+                                <div class="bar-fill" id="familyBar1" style="width: 50%"></div>
+                            </div>
+                        </div>
+                        <div class="bar-container">
+                            <div class="bar-label">
+                                <span class="bar-name" id="familyName2">Person 2</span>
+                                <span class="bar-score" id="familyBar2Score">5</span>
+                            </div>
+                            <div class="bar-bg">
+                                <div class="bar-fill" id="familyBar2" style="width: 50%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="comparison-item">
+                    <div class="comparison-header">
+                        <div class="comparison-title">
+                            <span class="emoji">👫</span>
+                            <span>Friendship Circle</span>
+                        </div>
+                        <div class="category-winner" id="friendsWinner">—</div>
+                    </div>
+                    <div class="comparison-bars">
+                        <div class="bar-container">
+                            <div class="bar-label">
+                                <span class="bar-name" id="friendsName1">Person 1</span>
+                                <span class="bar-score" id="friendsBar1Score">5</span>
+                            </div>
+                            <div class="bar-bg">
+                                <div class="bar-fill" id="friendsBar1" style="width: 50%"></div>
+                            </div>
+                        </div>
+                        <div class="bar-container">
+                            <div class="bar-label">
+                                <span class="bar-name" id="friendsName2">Person 2</span>
+                                <span class="bar-score" id="friendsBar2Score">5</span>
+                            </div>
+                            <div class="bar-bg">
+                                <div class="bar-fill" id="friendsBar2" style="width: 50%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="comparison-item">
+                    <div class="comparison-header">
+                        <div class="comparison-title">
+                            <span class="emoji">✨</span>
+                            <span>Physical Beauty</span>
+                        </div>
+                        <div class="category-winner" id="looksWinner">—</div>
+                    </div>
+                    <div class="comparison-bars">
+                        <div class="bar-container">
+                            <div class="bar-label">
+                                <span class="bar-name" id="looksName1">Person 1</span>
+                                <span class="bar-score" id="looksBar1Score">5</span>
+                            </div>
+                            <div class="bar-bg">
+                                <div class="bar-fill" id="looksBar1" style="width: 50%"></div>
+                            </div>
+                        </div>
+                        <div class="bar-container">
+                            <div class="bar-label">
+                                <span class="bar-name" id="looksName2">Person 2</span>
+                                <span class="bar-score" id="looksBar2Score">5</span>
+                            </div>
+                            <div class="bar-bg">
+                                <div class="bar-fill" id="looksBar2" style="width: 50%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="comparison-item">
+                    <div class="comparison-header">
+                        <div class="comparison-title">
+                            <span class="emoji">💝</span>
+                            <span>Inner Beauty</span>
+                        </div>
+                        <div class="category-winner" id="personalityWinner">—</div>
+                    </div>
+                    <div class="comparison-bars">
+                        <div class="bar-container">
+                            <div class="bar-label">
+                                <span class="bar-name" id="personalityName1">Person 1</span>
+                                <span class="bar-score" id="personalityBar1Score">5</span>
+                            </div>
+                            <div class="bar-bg">
+                                <div class="bar-fill" id="personalityBar1" style="width: 50%"></div>
+                            </div>
+                        </div>
+                        <div class="bar-container">
+                            <div class="bar-label">
+                                <span class="bar-name" id="personalityName2">Person 2</span>
+                                <span class="bar-score" id="personalityBar2Score">5</span>
+                            </div>
+                            <div class="bar-bg">
+                                <div class="bar-fill" id="personalityBar2" style="width: 50%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="comparison-item">
+                    <div class="comparison-header">
+                        <div class="comparison-title">
+                            <span class="emoji">🙏</span>
+                            <span>Faith & Spirituality</span>
+                        </div>
+                        <div class="category-winner" id="godWinner">—</div>
+                    </div>
+                    <div class="comparison-bars">
+                        <div class="bar-container">
+                            <div class="bar-label">
+                                <span class="bar-name" id="godName1">Person 1</span>
+                                <span class="bar-score" id="godBar1Score">5</span>
+                            </div>
+                            <div class="bar-bg">
+                                <div class="bar-fill" id="godBar1" style="width: 50%"></div>
+                            </div>
+                        </div>
+                        <div class="bar-container">
+                            <div class="bar-label">
+                                <span class="bar-name" id="godName2">Person 2</span>
+                                <span class="bar-score" id="godBar2Score">5</span>
+                            </div>
+                            <div class="bar-bg">
+                                <div class="bar-fill" id="godBar2" style="width: 50%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="analysis-section">
+                <h3>🧠 AI-Style Analysis</h3>
+                <div id="analysisContent"></div>
+            </div>
+
+            <div class="reset-section">
+                <button class="reset-btn" onclick="resetComparison()">🔄 New Comparison</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const categories = ['family', 'friends', 'looks', 'personality', 'god'];
+        const categoryNames = {
+            family: 'Family Bond',
+            friends: 'Friendship Circle',
+            looks: 'Physical Beauty',
+            personality: 'Inner Beauty',
+            god: 'Faith & Spirituality'
+        };
+
+        // Update score labels as sliders move
+        categories.forEach(cat => {
+            [1, 2].forEach(person => {
+                const slider = document.getElementById(`${cat}${person}`);
+                const scoreLabel = document.getElementById(`${cat}Score${person}`);
+                slider.addEventListener('input', () => {
+                    scoreLabel.textContent = slider.value;
+                });
+            });
+        });
+
+        function compareProfiles() {
+            const name1 = document.getElementById('name1').value || 'Person 1';
+            const name2 = document.getElementById('name2').value || 'Person 2';
+
+            // Calculate totals
+            let total1 = 0, total2 = 0;
+            const scores = { person1: {}, person2: {} };
+
+            categories.forEach(cat => {
+                const score1 = parseInt(document.getElementById(`${cat}1`).value);
+                const score2 = parseInt(document.getElementById(`${cat}2`).value);
+                scores.person1[cat] = score1;
+                scores.person2[cat] = score2;
+                total1 += score1;
+                total2 += score2;
+            });
+
+            const avg1 = (total1 / categories.length).toFixed(1);
+            const avg2 = (total2 / categories.length).toFixed(1);
+
+            // Determine winner
+            const winner = avg1 > avg2 ? name1 : (avg2 > avg1 ? name2 : 'Tie');
+            const winnerScore = Math.max(avg1, avg2);
+            const difference = Math.abs(avg1 - avg2).toFixed(1);
+
+            // Update winner banner
+            document.getElementById('winnerName').textContent = winner;
+            document.getElementById('winnerScore').textContent = winnerScore;
+            
+            if (winner === 'Tie') {
+                document.getElementById('scoreDiff').textContent = 'Perfect Tie!';
+            } else {
+                document.getElementById('scoreDiff').textContent = `+${difference} points ahead`;
+            }
+
+            // Update category comparisons
+            categories.forEach(cat => {
+                const score1 = scores.person1[cat];
+                const score2 = scores.person2[cat];
+
+                // Update names
+                document.getElementById(`${cat}Name1`).textContent = name1;
+                document.getElementById(`${cat}Name2`).textContent = name2;
+
+                // Update scores
+                document.getElementById(`${cat}Bar1Score`).textContent = score1;
+                document.getElementById(`${cat}Bar2Score`).textContent = score2;
+
+                // Update bar widths
+                const maxScore = Math.max(score1, score2);
+                const width1 = maxScore > 0 ? (score1 / maxScore * 100) : 0;
+                const width2 = maxScore > 0 ? (score2 / maxScore * 100) : 0;
+                
+                document.getElementById(`${cat}Bar1`).style.width = width1 + '%';
+                document.getElementById(`${cat}Bar2`).style.width = width2 + '%';
+
+                // Update winner label
+                const winnerEl = document.getElementById(`${cat}Winner`);
+                if (score1 > score2) {
+                    winnerEl.textContent = `✓ ${name1} leads`;
+                } else if (score2 > score1) {
+                    winnerEl.textContent = `✓ ${name2} leads`;
+                } else {
+                    winnerEl.textContent = '⚖️ Tied';
+                }
+            });
+
+            // Generate analysis
+            generateAnalysis(name1, name2, scores, avg1, avg2);
+
+            // Show results
+            document.getElementById('results').classList.add('show');
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function generateAnalysis(name1, name2, scores, avg1, avg2) {
+            const analysisDiv = document.getElementById('analysisContent');
+            let insights = [];
+
+            // Overall comparison
+            if (Math.abs(avg1 - avg2) < 0.5) {
+                insights.push(`<div class="insight"><span class="insight-icon">⚖️</span> <strong>Extremely Close Match:</strong> ${name1} and ${name2} are virtually identical in overall virtue scores (${avg1} vs ${avg2}). This suggests remarkably similar character profiles.</div>`);
+            } else if (avg1 > avg2) {
+                const margin = ((avg1 - avg2) / avg2 * 100).toFixed(0);
+                insights.push(`<div class="insight"><span class="insight-icon">📈</span> <strong>Clear Leader:</strong> ${name1} scores ${margin}% higher overall than ${name2}, indicating a noticeably stronger character profile across most dimensions.</div>`);
+            } else {
+                const margin = ((avg2 - avg1) / avg1 * 100).toFixed(0);
+                insights.push(`<div class="insight"><span class="insight-icon">📈</span> <strong>Clear Leader:</strong> ${name2} scores ${margin}% higher overall than ${name1}, indicating a noticeably stronger character profile across most dimensions.</div>`);
+            }
+
+            // Find strengths and weaknesses
+            const person1Strengths = [];
+            const person2Strengths = [];
+            const ties = [];
+
+            categories.forEach(cat => {
+                const diff = scores.person1[cat] - scores.person2[cat];
+                if (diff > 0) person1Strengths.push({ cat, diff, score: scores.person1[cat] });
+                else if (diff < 0) person2Strengths.push({ cat, diff: Math.abs(diff), score: scores.person2[cat] });
+                else ties.push(cat);
+            });
+
+            // Person 1 strengths
+            if (person1Strengths.length > 0) {
+                person1Strengths.sort((a, b) => b.diff - a.diff);
+                const topStrength = person1Strengths[0];
+                insights.push(`<div class="insight"><span class="insight-icon">💪</span> <strong>${name1}'s Biggest Advantage:</strong> Leads significantly in <strong>${categoryNames[topStrength.cat]}</strong> (${topStrength.score}/10), outscoring ${name2} by ${topStrength.diff} point${topStrength.diff > 1 ? 's' : ''}. This represents a core strength.</div>`);
+            }
+
+            // Person 2 strengths
+            if (person2Strengths.length > 0) {
+                person2Strengths.sort((a, b) => b.diff - a.diff);
+                const topStrength = person2Strengths[0];
+                insights.push(`<div class="insight"><span class="insight-icon">💪</span> <strong>${name2}'s Biggest Advantage:</strong> Excels in <strong>${categoryNames[topStrength.cat]}</strong> (${topStrength.score}/10), outperforming ${name1} by ${topStrength.diff} point${topStrength.diff > 1 ? 's' : ''}. This is a clear differentiator.</div>`);
+            }
+
+            // Tied categories
+            if (ties.length > 0) {
+                const tiedNames = ties.map(cat => categoryNames[cat]).join(', ');
+                insights.push(`<div class="insight"><span class="insight-icon">🤝</span> <strong>Equal Ground:</strong> Both score identically in ${tiedNames}, showing similar development in these areas. These shared values could indicate compatibility.</div>`);
+            }
+
+            // Faith analysis
+            const faithDiff = Math.abs(scores.person1.god - scores.person2.god);
+            if (faithDiff >= 3) {
+                const higher = scores.person1.god > scores.person2.god ? name1 : name2;
+                const lower = scores.person1.god > scores.person2.god ? name2 : name1;
+                insights.push(`<div class="insight"><span class="insight-icon">🙏</span> <strong>Significant Faith Gap:</strong> ${higher} shows substantially stronger spiritual commitment than ${lower} (${faithDiff}-point difference). This could be an important factor depending on your priorities.</div>`);
+            } else if (scores.person1.god >= 8 && scores.person2.god >= 8) {
+                insights.push(`<div class="insight"><span class="insight-icon">🙏</span> <strong>Shared Devotion:</strong> Both ${name1} and ${name2} demonstrate strong faith (8+/10), suggesting aligned spiritual values and potential for shared religious life.</div>`);
+            }
+
+            // Balance analysis
+            const person1Variance = calculateVariance(Object.values(scores.person1));
+            const person2Variance = calculateVariance(Object.values(scores.person2));
+
+            if (person1Variance < 2 && person2Variance < 2) {
+                insights.push(`<div class="insight"><span class="insight-icon">⭐</span> <strong>Consistent Profiles:</strong> Both individuals show well-rounded character development with balanced scores across all categories. No major weaknesses detected.</div>`);
+            } else if (person1Variance < person2Variance) {
+                insights.push(`<div class="insight"><span class="insight-icon">📊</span> <strong>More Balanced:</strong> ${name1} displays a more consistent character profile across categories, while ${name2} shows more variation with distinct peaks and valleys.</div>`);
+            } else if (person2Variance < person1Variance) {
+                insights.push(`<div class="insight"><span class="insight-icon">📊</span> <strong>More Balanced:</strong> ${name2} displays a more consistent character profile across categories, while ${name1} shows more variation with distinct peaks and valleys.</div>`);
+            }
+
+            // Final recommendation
+            if (Math.abs(avg1 - avg2) < 1) {
+                insights.push(`<div class="insight"><span class="insight-icon">💡</span> <strong>Bottom Line:</strong> This comparison reveals two remarkably similar individuals. Your decision should focus on personal chemistry, specific life goals, and which unique strengths matter most to you.</div>`);
+            } else {
+                const leader = avg1 > avg2 ? name1 : name2;
+                insights.push(`<div class="insight"><span class="insight-icon">💡</span> <strong>Bottom Line:</strong> While ${leader} has the statistical edge, remember that numbers don't capture everything. Consider how each person's unique combination of traits aligns with your values and life vision.</div>`);
+            }
+
+            analysisDiv.innerHTML = insights.join('');
+        }
+
+        function calculateVariance(scores) {
+            const mean = scores.reduce((a, b) => a + b, 0) / scores.length;
+            const squaredDiffs = scores.map(score => Math.pow(score - mean, 2));
+            return squaredDiffs.reduce((a, b) => a + b, 0) / scores.length;
+        }
+
+        function resetComparison() {
+            // Reset all inputs
+            document.getElementById('name1').value = '';
+            document.getElementById('name2').value = '';
+
+            categories.forEach(cat => {
+                [1, 2].forEach(person => {
+                    document.getElementById(`${cat}${person}`).value = 5;
+                    document.getElementById(`${cat}Score${person}`).textContent = 5;
+                });
+            });
+
+            // Hide results
+            document.getElementById('results').classList.remove('show');
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
