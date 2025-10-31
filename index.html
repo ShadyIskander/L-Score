@@ -702,13 +702,17 @@
     <div class="container">
         <div class="header">
             <h1>⚡ L-Score</h1>
-            <p>Evaluate character with precision</p>
+            <p>Evaluate character with precision (and maximum sass! 😎)</p>
         </div>
 
         <div class="nav-buttons">
             <a href="comparison.html" class="nav-btn">
                 <span>🔍</span>
                 <span>Compare Two People</span>
+            </a>
+            <a href="compatibility.html" class="nav-btn">
+                <span>💕</span>
+                <span>Compatibility Test</span>
             </a>
         </div>
 
@@ -741,7 +745,7 @@
                         <span>%</span>
                     </div>
                 </div>
-                <div class="category-description" id="familyDesc">How well does she connect with and value her family relationships?</div>
+                <div class="category-description" id="familyDesc">How well does she connect with and value her family relationships? (Or is she avoiding family dinners like the plague? 👀)</div>
                 <div class="slider-container">
                     <input type="range" class="slider" id="familySlider" min="1" max="10" value="5">
                 </div>
@@ -764,7 +768,7 @@
                         <span>%</span>
                     </div>
                 </div>
-                <div class="category-description" id="friendsDesc">Quality of friendships and social connections she maintains.</div>
+                <div class="category-description" id="friendsDesc">Quality of friendships and social connections she maintains. (Real friends or just Instagram followers? 📱)</div>
                 <div class="slider-container">
                     <input type="range" class="slider" id="friendsSlider" min="1" max="10" value="5">
                 </div>
@@ -787,7 +791,7 @@
                         <span>%</span>
                     </div>
                 </div>
-                <div class="category-description" id="looksDesc">Physical attractiveness and how she presents herself.</div>
+                <div class="category-description" id="looksDesc">Physical attractiveness and how she presents herself. (Natural beauty or master of filters? 🤳)</div>
                 <div class="slider-container">
                     <input type="range" class="slider" id="looksSlider" min="1" max="10" value="5">
                 </div>
@@ -810,7 +814,7 @@
                         <span>%</span>
                     </div>
                 </div>
-                <div class="category-description" id="personalityDesc">Character, kindness, humor, and personality traits that shine from within.</div>
+                <div class="category-description" id="personalityDesc">Character, kindness, humor, and personality traits that shine from within. (Is she funny or just thinks she's funny? 😂)</div>
                 <div class="slider-container">
                     <input type="range" class="slider" id="personalitySlider" min="1" max="10" value="5">
                 </div>
@@ -833,7 +837,7 @@
                         <span>%</span>
                     </div>
                 </div>
-                <div class="category-description" id="godDesc">Her relationship with God and spiritual maturity.</div>
+                <div class="category-description" id="godDesc">Her relationship with God and spiritual maturity. (Church every Sunday or just Christmas and Easter? ⛪)</div>
                 <div class="slider-container">
                     <input type="range" class="slider" id="godSlider" min="1" max="10" value="5">
                 </div>
@@ -848,6 +852,7 @@
                 <h2>Overall Index Score</h2>
                 <div class="score" id="totalScore">5.0</div>
                 <p class="out-of">out of 10</p>
+                <div id="funnyMessage" style="margin-top: 20px; font-size: 1.1rem; color: var(--text-secondary); font-style: italic; min-height: 30px;"></div>
                 <button class="reset-btn" onclick="resetAll()">🔄 Reset All</button>
             </div>
         </div>
@@ -864,22 +869,22 @@
 
         const genderData = {
             girl: {
-                familyDesc: 'How well does she connect with and value her family relationships?',
-                friendsDesc: 'Quality of friendships and social connections she maintains.',
+                familyDesc: 'How well does she connect with and value her family relationships? (Or is she avoiding family dinners like the plague? 👀)',
+                friendsDesc: 'Quality of friendships and social connections she maintains. (Real friends or just Instagram followers? 📱)',
                 looksTitle: 'Physical Beauty',
-                looksDesc: 'Physical attractiveness and how she presents herself.',
+                looksDesc: 'Physical attractiveness and how she presents herself. (Natural beauty or master of filters? 🤳)',
                 looksEmoji: '✨',
-                personalityDesc: 'Character, kindness, humor, and personality traits that shine from within as well as compatability.',
-                godDesc: 'Her relationship with God and spiritual maturity.',
+                personalityDesc: 'Character, kindness, humor, and personality traits that shine from within. (Is she funny or just thinks she\'s funny? 😂)',
+                godDesc: 'Her relationship with God and spiritual maturity. (Church every Friday and real relationship with God or just Christmas and Easter? ⛪)',
             },
             boy: {
-                familyDesc: 'How well does he connect with and value his family relationships?',
-                friendsDesc: 'Quality of friendships and social connections he maintains.',
+                familyDesc: 'How well does he connect with and value his family relationships? (Or is he avoiding family dinners like the plague? 👀)',
+                friendsDesc: 'Quality of friendships and social connections he maintains. (Real friends or just gaming buddies? 🎮)',
                 looksTitle: 'Physical Presence',
-                looksDesc: 'Physical presence and how he presents himself.',
+                looksDesc: 'Physical presence and how he presents himself. (Gym bro or couch potato? 🏋️)',
                 looksEmoji: '💪',
-                personalityDesc: 'Character, kindness, humor, and personality traits that shine from within as well as compatability.',
-                godDesc: 'His relationship with God and spiritual maturity.',
+                personalityDesc: 'Character, kindness, humor, and personality traits that shine from within. (Is he funny or just thinks he\'s funny? 😂)',
+                godDesc: 'His relationship with God and spiritual maturity. (Church every Friday and real relationship with God or just Christmas and Easter? ⛪)',
             }
         };
 
@@ -962,6 +967,44 @@
 
             const finalScore = totalWeight > 0 ? (totalWeightedScore / totalWeight).toFixed(1) : 0;
             document.getElementById('totalScore').textContent = finalScore;
+            
+            // Add funny message based on score
+            updateFunnyMessage(parseFloat(finalScore));
+        }
+
+        function updateFunnyMessage(score) {
+            const messageDiv = document.getElementById('funnyMessage');
+            let message = '';
+            
+            if (score >= 9.5) {
+                message = '🌟 LEGENDARY! This person is basically perfect! Time to propose! 💍';
+            } else if (score >= 9.0) {
+                message = '✨ OUTSTANDING! This is top-tier human material right here! 🏆';
+            } else if (score >= 8.5) {
+                message = '💎 EXCELLENT! Someone hit the character lottery! 🎰';
+            } else if (score >= 8.0) {
+                message = '🎯 GREAT! This person is definitely a keeper! 📌';
+            } else if (score >= 7.5) {
+                message = '👍 SOLID! Pretty good all around! You could do worse... 😅';
+            } else if (score >= 7.0) {
+                message = '✅ DECENT! Not bad, not amazing, just... fine! 🤷';
+            } else if (score >= 6.5) {
+                message = '📊 AVERAGE! Middle of the road! Perfectly... okay! 😊';
+            } else if (score >= 6.0) {
+                message = '🤔 MEH! Could be better, could be worse! The definition of "fine"! 😐';
+            } else if (score >= 5.5) {
+                message = '📉 BELOW AVERAGE! Time to have a serious talk... or run! 🏃';
+            } else if (score >= 5.0) {
+                message = '⚠️ UH OH! We\'re getting into questionable territory here! 😬';
+            } else if (score >= 4.0) {
+                message = '🚩 RED FLAGS! Major issues detected! Proceed with caution! ⚠️';
+            } else if (score >= 3.0) {
+                message = '💀 DANGER ZONE! This is... not good! Run while you can! 🏃💨';
+            } else {
+                message = '🚨 EMERGENCY! Abort mission! This is a disaster waiting to happen! 💥';
+            }
+            
+            messageDiv.textContent = message;
         }
 
         function resetAll() {
@@ -1014,6 +1057,7 @@
 
         calculateTotal();
         updateGenderUI(document.querySelector('input[name="gender"]:checked').value);
+        updateFunnyMessage(5.0);
 
         document.addEventListener('DOMContentLoaded', function() {
             const categories = document.querySelectorAll('.category');

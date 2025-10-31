@@ -624,7 +624,18 @@
     <div class="container">
         <div class="header">
             <h1>⚡ L-Score - Comparison</h1>
-            <p>Side-by-side character analysis</p>
+            <p>Side-by-side character analysis (with maximum drama! 🎭)</p>
+        </div>
+
+        <div class="nav-buttons" style="display: flex; justify-content: center; gap: 16px; margin-bottom: 32px; flex-wrap: wrap;">
+            <a href="index.html" class="nav-btn" style="padding: 12px 28px; background: linear-gradient(135deg, var(--cyan), var(--cyan-light)); color: white; border: none; border-radius: 12px; cursor: pointer; font-size: 1rem; font-weight: 600; font-family: 'Poppins', sans-serif; box-shadow: 0 4px 16px rgba(6, 182, 212, 0.4); transition: var(--transition); text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">
+                <span>🏠</span>
+                <span>Home</span>
+            </a>
+            <a href="compatibility.html" class="nav-btn" style="padding: 12px 28px; background: linear-gradient(135deg, var(--purple), var(--purple-light)); color: white; border: none; border-radius: 12px; cursor: pointer; font-size: 1rem; font-weight: 600; font-family: 'Poppins', sans-serif; box-shadow: 0 4px 16px rgba(168, 85, 247, 0.4); transition: var(--transition); text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">
+                <span>💕</span>
+                <span>Compatibility Test</span>
+            </a>
         </div>
 
         <div class="comparison-grid">
@@ -1030,15 +1041,23 @@
             const analysisDiv = document.getElementById('analysisContent');
             let insights = [];
 
-            // Overall comparison
+            // Overall comparison with humor
             if (Math.abs(avg1 - avg2) < 0.5) {
-                insights.push(`<div class="insight"><span class="insight-icon">⚖️</span> <strong>Extremely Close Match:</strong> ${name1} and ${name2} are virtually identical in overall virtue scores (${avg1} vs ${avg2}). This suggests remarkably similar character profiles.</div>`);
+                insights.push(`<div class="insight"><span class="insight-icon">⚖️</span> <strong>TWIN MODE ACTIVATED:</strong> ${name1} and ${name2} are basically the same person (${avg1} vs ${avg2})! Are you sure you're not rating yourself twice? 😂 This is either amazing or super weird!</div>`);
             } else if (avg1 > avg2) {
                 const margin = ((avg1 - avg2) / avg2 * 100).toFixed(0);
-                insights.push(`<div class="insight"><span class="insight-icon">📈</span> <strong>Clear Leader:</strong> ${name1} scores ${margin}% higher overall than ${name2}, indicating a noticeably stronger character profile across most dimensions.</div>`);
+                if (margin > 30) {
+                    insights.push(`<div class="insight"><span class="insight-icon">🏆</span> <strong>DOMINATION:</strong> ${name1} absolutely CRUSHED ${name2} by ${margin}%! This isn't even a competition anymore. ${name2} might want to step up their game! 💪</div>`);
+                } else {
+                    insights.push(`<div class="insight"><span class="insight-icon">📈</span> <strong>Clear Winner:</strong> ${name1} is winning by ${margin}%! ${name2} is putting up a good fight, but ${name1} is definitely ahead in the character Olympics! 🥇</div>`);
+                }
             } else {
                 const margin = ((avg2 - avg1) / avg1 * 100).toFixed(0);
-                insights.push(`<div class="insight"><span class="insight-icon">📈</span> <strong>Clear Leader:</strong> ${name2} scores ${margin}% higher overall than ${name1}, indicating a noticeably stronger character profile across most dimensions.</div>`);
+                if (margin > 30) {
+                    insights.push(`<div class="insight"><span class="insight-icon">🏆</span> <strong>DOMINATION:</strong> ${name2} absolutely CRUSHED ${name1} by ${margin}%! This isn't even a competition anymore. ${name1} might want to step up their game! 💪</div>`);
+                } else {
+                    insights.push(`<div class="insight"><span class="insight-icon">📈</span> <strong>Clear Winner:</strong> ${name2} is winning by ${margin}%! ${name1} is putting up a good fight, but ${name2} is definitely ahead in the character Olympics! 🥇</div>`);
+                }
             }
 
             // Find strengths and weaknesses
@@ -1053,34 +1072,72 @@
                 else ties.push(cat);
             });
 
-            // Person 1 strengths
+            // Person 1 strengths with humor
             if (person1Strengths.length > 0) {
                 person1Strengths.sort((a, b) => b.diff - a.diff);
                 const topStrength = person1Strengths[0];
-                insights.push(`<div class="insight"><span class="insight-icon">💪</span> <strong>${name1}'s Biggest Advantage:</strong> Leads significantly in <strong>${categoryNames[topStrength.cat]}</strong> (${topStrength.score}/10), outscoring ${name2} by ${topStrength.diff} point${topStrength.diff > 1 ? 's' : ''}. This represents a core strength.</div>`);
+                const strengthEmojis = {
+                    family: '👨‍👩‍👧‍👦',
+                    friends: '👫',
+                    looks: '✨',
+                    personality: '💝',
+                    god: '🙏'
+                };
+                const emoji = strengthEmojis[topStrength.cat] || '💪';
+                if (topStrength.diff >= 4) {
+                    insights.push(`<div class="insight"><span class="insight-icon">${emoji}</span> <strong>${name1}'s MASSIVE WIN:</strong> DOMINATES in <strong>${categoryNames[topStrength.cat]}</strong> (${topStrength.score}/10)! ${name2} is getting absolutely DESTROYED here by ${topStrength.diff} points! ${name1} is the undisputed champion! 🏆</div>`);
+                } else if (topStrength.diff >= 2) {
+                    insights.push(`<div class="insight"><span class="insight-icon">${emoji}</span> <strong>${name1}'s Power Move:</strong> Crushing it in <strong>${categoryNames[topStrength.cat]}</strong> (${topStrength.score}/10)! ${name2} is trailing by ${topStrength.diff} points. ${name1} clearly has this category locked down! 💪</div>`);
+                } else {
+                    insights.push(`<div class="insight"><span class="insight-icon">${emoji}</span> <strong>${name1}'s Edge:</strong> Slightly ahead in <strong>${categoryNames[topStrength.cat]}</strong> (${topStrength.score}/10) by ${topStrength.diff} point${topStrength.diff > 1 ? 's' : ''}. Not a huge gap, but every point counts! 📊</div>`);
+                }
             }
 
-            // Person 2 strengths
+            // Person 2 strengths with humor
             if (person2Strengths.length > 0) {
                 person2Strengths.sort((a, b) => b.diff - a.diff);
                 const topStrength = person2Strengths[0];
-                insights.push(`<div class="insight"><span class="insight-icon">💪</span> <strong>${name2}'s Biggest Advantage:</strong> Excels in <strong>${categoryNames[topStrength.cat]}</strong> (${topStrength.score}/10), outperforming ${name1} by ${topStrength.diff} point${topStrength.diff > 1 ? 's' : ''}. This is a clear differentiator.</div>`);
+                const strengthEmojis = {
+                    family: '👨‍👩‍👧‍👦',
+                    friends: '👫',
+                    looks: '✨',
+                    personality: '💝',
+                    god: '🙏'
+                };
+                const emoji = strengthEmojis[topStrength.cat] || '💪';
+                if (topStrength.diff >= 4) {
+                    insights.push(`<div class="insight"><span class="insight-icon">${emoji}</span> <strong>${name2}'s MASSIVE WIN:</strong> DOMINATES in <strong>${categoryNames[topStrength.cat]}</strong> (${topStrength.score}/10)! ${name1} is getting absolutely DESTROYED here by ${topStrength.diff} points! ${name2} is the undisputed champion! 🏆</div>`);
+                } else if (topStrength.diff >= 2) {
+                    insights.push(`<div class="insight"><span class="insight-icon">${emoji}</span> <strong>${name2}'s Power Move:</strong> Crushing it in <strong>${categoryNames[topStrength.cat]}</strong> (${topStrength.score}/10)! ${name1} is trailing by ${topStrength.diff} points. ${name2} clearly has this category locked down! 💪</div>`);
+                } else {
+                    insights.push(`<div class="insight"><span class="insight-icon">${emoji}</span> <strong>${name2}'s Edge:</strong> Slightly ahead in <strong>${categoryNames[topStrength.cat]}</strong> (${topStrength.score}/10) by ${topStrength.diff} point${topStrength.diff > 1 ? 's' : ''}. Not a huge gap, but every point counts! 📊</div>`);
+                }
             }
 
-            // Tied categories
+            // Tied categories with humor
             if (ties.length > 0) {
                 const tiedNames = ties.map(cat => categoryNames[cat]).join(', ');
-                insights.push(`<div class="insight"><span class="insight-icon">🤝</span> <strong>Equal Ground:</strong> Both score identically in ${tiedNames}, showing similar development in these areas. These shared values could indicate compatibility.</div>`);
+                if (ties.length >= 3) {
+                    insights.push(`<div class="insight"><span class="insight-icon">🤝</span> <strong>IDENTICAL TWINS ALERT:</strong> Both scored EXACTLY the same in ${tiedNames}! Are you sure these aren't the same person? This is either super compatible or super weird! 😂</div>`);
+                } else {
+                    insights.push(`<div class="insight"><span class="insight-icon">🤝</span> <strong>Perfect Tie:</strong> Both score identically in ${tiedNames}! At least you agree on something! Maybe start a support group? 😅</div>`);
+                }
             }
 
-            // Faith analysis
+            // Faith analysis with humor
             const faithDiff = Math.abs(scores.person1.god - scores.person2.god);
-            if (faithDiff >= 3) {
+            if (faithDiff >= 5) {
                 const higher = scores.person1.god > scores.person2.god ? name1 : name2;
                 const lower = scores.person1.god > scores.person2.god ? name2 : name1;
-                insights.push(`<div class="insight"><span class="insight-icon">🙏</span> <strong>Significant Faith Gap:</strong> ${higher} shows substantially stronger spiritual commitment than ${lower} (${faithDiff}-point difference). This could be an important factor depending on your priorities.</div>`);
+                insights.push(`<div class="insight"><span class="insight-icon">🙏</span> <strong>SPIRITUAL GAP ALERT:</strong> ${higher} is basically a saint (${scores.person1.god > scores.person2.god ? scores.person1.god : scores.person2.god}/10) while ${lower} is... trying? (${faithDiff}-point gap!) One of you is definitely getting more prayers! 😇</div>`);
+            } else if (faithDiff >= 3) {
+                const higher = scores.person1.god > scores.person2.god ? name1 : name2;
+                const lower = scores.person1.god > scores.person2.god ? name2 : name1;
+                insights.push(`<div class="insight"><span class="insight-icon">🙏</span> <strong>Faith Mismatch:</strong> ${higher} is more spiritually committed than ${lower} (${faithDiff}-point difference). This could matter... or maybe not? You decide! 🤷</div>`);
             } else if (scores.person1.god >= 8 && scores.person2.god >= 8) {
-                insights.push(`<div class="insight"><span class="insight-icon">🙏</span> <strong>Shared Devotion:</strong> Both ${name1} and ${name2} demonstrate strong faith (8+/10), suggesting aligned spiritual values and potential for shared religious life.</div>`);
+                insights.push(`<div class="insight"><span class="insight-icon">🙏</span> <strong>Heavenly Match:</strong> Both ${name1} and ${name2} are spiritual powerhouses (8+/10)! You'll probably spend Sundays together... or avoiding each other's church! 😇</div>`);
+            } else if (scores.person1.god <= 3 && scores.person2.god <= 3) {
+                insights.push(`<div class="insight"><span class="insight-icon">😅</span> <strong>Secular Squad:</strong> Both of you scored pretty low on faith (≤3/10). At least you're on the same page! Sundays are for brunch, not church! 🥂</div>`);
             }
 
             // Balance analysis
@@ -1095,12 +1152,18 @@
                 insights.push(`<div class="insight"><span class="insight-icon">📊</span> <strong>More Balanced:</strong> ${name2} displays a more consistent character profile across categories, while ${name1} shows more variation with distinct peaks and valleys.</div>`);
             }
 
-            // Final recommendation
+            // Final recommendation with humor
             if (Math.abs(avg1 - avg2) < 1) {
-                insights.push(`<div class="insight"><span class="insight-icon">💡</span> <strong>Bottom Line:</strong> This comparison reveals two remarkably similar individuals. Your decision should focus on personal chemistry, specific life goals, and which unique strengths matter most to you.</div>`);
+                insights.push(`<div class="insight"><span class="insight-icon">💡</span> <strong>THE VERDICT:</strong> These two are basically clones! (${avg1} vs ${avg2}) Pick whichever one has better WiFi password or can cook better. At this point, it's basically a coin flip! 🪙</div>`);
             } else {
                 const leader = avg1 > avg2 ? name1 : name2;
-                insights.push(`<div class="insight"><span class="insight-icon">💡</span> <strong>Bottom Line:</strong> While ${leader} has the statistical edge, remember that numbers don't capture everything. Consider how each person's unique combination of traits aligns with your values and life vision.</div>`);
+                const loser = avg1 > avg2 ? name2 : name1;
+                const diff = Math.abs(avg1 - avg2).toFixed(1);
+                if (diff >= 2) {
+                    insights.push(`<div class="insight"><span class="insight-icon">💡</span> <strong>THE VERDICT:</strong> ${leader} wins by ${diff} points! ${loser} put up a fight, but ${leader} is clearly the superior human! Science says so! (But also, maybe don't base life decisions on this website?) 🎯</div>`);
+                } else {
+                    insights.push(`<div class="insight"><span class="insight-icon">💡</span> <strong>THE VERDICT:</strong> ${leader} edges out ${loser} by ${diff} points! It's close! Maybe choose based on who has cuter pets or better memes? 🐱📱</div>`);
+                }
             }
 
             analysisDiv.innerHTML = insights.join('');

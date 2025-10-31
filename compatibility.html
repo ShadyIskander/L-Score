@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L-Score - Ultimate Compatibility Test 🎯</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+        :root {
+            --primary: #0a0e1a;
+            --secondary: #111827;
+            --accent: #10b981;
+            --accent-light: #34d399;
+            --cyan: #06b6d4;
+            --cyan-light: #22d3ee;
+            --orange: #f97316;
+            --orange-light: #fb923c;
+            --blue: #3b82f6;
+            --blue-light: #60a5fa;
+            --indigo: #6366f1;
+            --indigo-light: #818cf8;
+            --text-primary: #f9fafb;
+            --text-secondary: #d1d5db;
+            --text-muted: #9ca3af;
+            --card-bg: rgba(17, 24, 39, 0.7);
+            --card-border: rgba(16, 185, 129, 0.2);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0a0e1a 0%, #111827 50%, #1f2937 100%);
+            background-attachment: fixed;
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(16, 185, 129, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(6, 182, 212, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.06) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px 80px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header h1 {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            background: linear-gradient(135deg, var(--accent-light) 0%, var(--cyan-light) 50%, var(--blue-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            margin-bottom: 16px;
+            filter: drop-shadow(0 4px 12px rgba(16, 185, 129, 0.4));
+        }
+
+        .header p {
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            color: var(--text-secondary);
+            font-weight: 300;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 12px 28px;
+            background: linear-gradient(135deg, var(--cyan), var(--cyan-light));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            box-shadow: 0 4px 16px rgba(6, 182, 212, 0.4);
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(6, 182, 212, 0.6);
+        }
+
+        .compatibility-form {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 40px;
+            border: 1px solid var(--card-border);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            margin-bottom: 40px;
+        }
+
+        .question-group {
+            margin-bottom: 32px;
+            padding: 28px;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(6, 182, 212, 0.05) 100%);
+            border-radius: 16px;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            transition: var(--transition);
+        }
+
+        .question-group:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(16, 185, 129, 0.2);
+        }
+
+        .question-label {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .emoji {
+            font-size: 1.8rem;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .option-btn {
+            padding: 16px 20px;
+            background: rgba(10, 14, 26, 0.8);
+            border: 2px solid rgba(16, 185, 129, 0.3);
+            border-radius: 12px;
+            color: var(--text-secondary);
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .option-btn:hover {
+            border-color: var(--accent);
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--text-primary);
+            transform: scale(1.05);
+        }
+
+        .option-btn.selected {
+            border-color: var(--accent);
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.3), rgba(6, 182, 212, 0.3));
+            color: var(--text-primary);
+            box-shadow: 0 4px 16px rgba(16, 185, 129, 0.4);
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 8px;
+            border-radius: 10px;
+            background: linear-gradient(90deg, 
+                rgba(16, 185, 129, 0.3) 0%, 
+                rgba(6, 182, 212, 0.3) 50%, 
+                rgba(249, 115, 22, 0.3) 100%);
+            outline: none;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .slider:hover {
+            background: linear-gradient(90deg, 
+                rgba(16, 185, 129, 0.5) 0%, 
+                rgba(6, 182, 212, 0.5) 50%, 
+                rgba(249, 115, 22, 0.5) 100%);
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            border: 3px solid white;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.5);
+            transition: var(--transition);
+        }
+
+        .slider::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.7);
+        }
+
+        .slider::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            border: 3px solid white;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.5);
+        }
+
+        .calculate-btn {
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--accent), var(--cyan));
+            color: white;
+            border: none;
+            border-radius: 16px;
+            cursor: pointer;
+            font-size: 1.3rem;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            box-shadow: 0 6px 24px rgba(16, 185, 129, 0.5);
+            transition: var(--transition);
+            margin-top: 32px;
+        }
+
+        .calculate-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 32px rgba(16, 185, 129, 0.7);
+        }
+
+        .calculate-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .results {
+            display: none;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .results.show {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .compatibility-score {
+            text-align: center;
+            padding: 60px 40px;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2) 0%, rgba(6, 182, 212, 0.15) 100%);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            border: 2px solid var(--accent);
+            box-shadow: 0 8px 32px rgba(16, 185, 129, 0.4);
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .compatibility-score::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .compatibility-score > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .score-number {
+            font-size: clamp(4rem, 12vw, 7rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-light), var(--cyan-light), var(--blue-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px;
+            filter: drop-shadow(0 4px 16px rgba(16, 185, 129, 0.5));
+        }
+
+        .score-label {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            font-weight: 600;
+        }
+
+        .score-message {
+            font-size: 1.3rem;
+            color: var(--text-primary);
+            font-weight: 600;
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .breakdown {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 40px;
+            border: 1px solid var(--card-border);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            margin-bottom: 40px;
+        }
+
+        .breakdown h3 {
+            font-size: 1.8rem;
+            color: var(--text-primary);
+            margin-bottom: 32px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .category-match {
+            margin-bottom: 24px;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(6, 182, 212, 0.05) 100%);
+            border-radius: 12px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .category-match h4 {
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .match-bar {
+            height: 24px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 8px;
+            position: relative;
+        }
+
+        .match-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--cyan));
+            border-radius: 12px;
+            transition: width 1s ease;
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+        }
+
+        .match-percentage {
+            text-align: right;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .funny-insight {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(16, 185, 129, 0.08) 100%);
+            border-left: 4px solid var(--cyan);
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        .funny-insight strong {
+            color: var(--cyan-light);
+            font-weight: 600;
+        }
+
+        .reset-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--orange), var(--orange-light));
+            color: white;
+            border: none;
+            border-radius: 16px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            box-shadow: 0 4px 16px rgba(249, 115, 22, 0.4);
+            transition: var(--transition);
+        }
+
+        .reset-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(249, 115, 22, 0.6);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 24px 16px 60px;
+            }
+
+            .compatibility-form {
+                padding: 24px 20px;
+            }
+
+            .question-group {
+                padding: 20px 16px;
+            }
+
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .compatibility-score {
+                padding: 40px 24px;
+            }
+
+            .breakdown {
+                padding: 24px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Compatibility</h1>
+            <p>Find your Spiritual, Psychological & Social compatibility score based on School of Christ principles </p>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="index.html" class="nav-btn">🏠 Home</a>
+            <a href="comparison.html" class="nav-btn">🔍 Compare</a>
+        </div>
+
+        <div class="compatibility-form" id="compatibilityForm">
+            <h2 style="text-align: center; margin-bottom: 30px; color: var(--accent-light); font-size: 1.5rem;">📋 Part 1: Spiritual Characteristics (Rate 1-10)</h2>
+            
+            <div class="question-group">
+                <div class="question-label">
+                    <span class="emoji">💒</span>
+                    <span>Living Relationship with God</span>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+                    <div>
+                        <label style="display: block; margin-bottom: 10px; color: var(--accent-light); font-weight: 600;">Me (1-10):</label>
+                        <input type="range" min="1" max="10" value="5" class="slider" id="god-relationship-me" style="width: 100%;">
+                        <div style="text-align: center; margin-top: 8px; font-size: 1.2rem; font-weight: 700; color: var(--accent-light);" id="god-relationship-me-value">5</div>
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 10px; color: var(--cyan-light); font-weight: 600;">Partner (1-10):</label>
+                        <input type="range" min="1" max="10" value="5" class="slider" id="god-relationship-partner" style="width: 100%;">
+                        <div style="text-align: center; margin-top: 8px; font-size: 1.2rem; font-weight: 700; color: var(--cyan-light);" id="god-relationship-partner-value">5</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <div class="question-label">
+                    <span class="emoji">🌟</span>
+                    <span>Spiritual Openness</span>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+                    <div>
+                        <label style="display: block; margin-bottom: 10px; color: var(--accent-light); font-weight: 600;">Me (1-10):</label>
+                        <input type="range" min="1" max="10" value="5" class="slider" id="spiritual-openness-me" style="width: 100%;">
+                        <div style="text-align: center; margin-top: 8px; font-size: 1.2rem; font-weight: 700; color: var(--accent-light);" id="spiritual-openness-me-value">5</div>
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 10px; color: var(--cyan-light); font-weight: 600;">Partner (1-10):</label>
+                        <input type="range" min="1" max="10" value="5" class="slider" id="spiritual-openness-partner" style="width: 100%;">
+                        <div style="text-align: center; margin-top: 8px; font-size: 1.2rem; font-weight: 700; color: var(--cyan-light);" id="spiritual-openness-partner-value">5</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <div class="question-label">
+                    <span class="emoji">🤲</span>
+                    <span>Readiness for Service & Giving</span>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+                    <div>
+                        <label style="display: block; margin-bottom: 10px; color: var(--accent-light); font-weight: 600;">Me (1-10):</label>
+                        <input type="range" min="1" max="10" value="5" class="slider" id="service-giving-me" style="width: 100%;">
+                        <div style="text-align: center; margin-top: 8px; font-size: 1.2rem; font-weight: 700; color: var(--accent-light);" id="service-giving-me-value">5</div>
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 10px; color: var(--cyan-light); font-weight: 600;">Partner (1-10):</label>
+                        <input type="range" min="1" max="10" value="5" class="slider" id="service-giving-partner" style="width: 100%;">
+                        <div style="text-align: center; margin-top: 8px; font-size: 1.2rem; font-weight: 700; color: var(--cyan-light);" id="service-giving-partner-value">5</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <div class="question-label">
+                    <span class="emoji">👁️</span>
+                    <span>Has Vision & Calling</span>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+                    <div>
+                        <label style="display: block; margin-bottom: 10px; color: var(--accent-light); font-weight: 600;">Me (1-10):</label>
+                        <input type="range" min="1" max="10" value="5" class="slider" id="vision-calling-me" style="width: 100%;">
+                        <div style="text-align: center; margin-top: 8px; font-size: 1.2rem; font-weight: 700; color: var(--accent-light);" id="vision-calling-me-value">5</div>
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 10px; color: var(--cyan-light); font-weight: 600;">Partner (1-10):</label>
+                        <input type="range" min="1" max="10" value="5" class="slider" id="vision-calling-partner" style="width: 100%;">
+                        <div style="text-align: center; margin-top: 8px; font-size: 1.2rem; font-weight: 700; color: var(--cyan-light);" id="vision-calling-partner-value">5</div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 style="text-align: center; margin: 40px 0 30px; color: var(--accent-light); font-size: 1.5rem;">🧠 Part 2: Psychological Characteristics (Rate 1-10)</h2>
+            <p style="text-align: center; color: var(--text-muted); margin-bottom: 30px; font-style: italic;">Rate yourself and your partner on each scale - where do you each fall?</p>
+
+            <div class="question-group">
+                <div class="question-label">
+                    <span class="emoji">💭</span>
+                    <span>Emotional (1) ← → Rational (10)</span>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+                    <div>
+                        <label style="display: block; margin-bottom: 10px; color: var(--accent-light); font-weight: 600;">Me (1-10):</label>
+                        <input type="range" min="1" max="10" value="5" class="slider" id="emotional-rational-me">
+                        <div style="text-align: center; margin-top: 8px; font-size: 1.2rem; font-weight: 700; color: var(--accent-light);" id="emotional-rational-me-value">5</div>
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 10px; color: var(--cyan-light); font-weight: 600;">Partner (1-10):</label>
+                        <input type="range" min="1" max="10" value="5" class="slider" id="emotional-rational-partner">
+                        <div style="text-align: center; margin-top: 8px; font-size: 1.2rem; font-weight: 700; color: var(--cyan-light);" id="emotional-rational-partner-value">5</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <div class="question-label">
+                    <span class="emoji">⚡</span>
+                    <span>Impulsive (1) ← → Analytical (10)</span>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+                    <div>
+                        <label style="display: block; margin-bottom: 10px; color: var(--accent-light); font-weight: 600;">Me (1-10):</label>
+                        <input type="range" min="1" max="10" value="5" class="slider" id="impulsive-analytical-me">
+                        <div style="text-align: center; margin-top: 8px; font-size: 1.2rem; font-weight: 700; color: var(--accent-light);" id="impulsive-analytical-me-value">5</div>
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 10px; color: var(--cyan-light); font-weight: 600;">Partner (1-10):</label>
+                        <input type="range" min="1" max="10" value="5" class="slider" id="impulsive-analytical-partner">
+                        <div style="text-align: center; margin-top: 8px; font-size: 1.2rem; font-weight: 700; color: var(--cyan-light);" id="impulsive-analytical-partner-value">5</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <div class="question-label">
+                    <span class="emoji">🧩</span>
+                    <span>Slow Thinker (1) ← → Natural Intelligence (10)</span>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+                    <div>
+                        <label style="display: block; margin-bottom: 10px; color: var(--accent-light); font-weight: 600;">Me (1-10):</label>
+                        <input type="range" min="1" max="10" value="5" class="slider" id="thinking-intelligence-me">
+                        <div style="text-align: center; margin-top: 8px; font-size: 1.2rem; font-weight: 700; color: var(--accent-light);" id="thinking-intelligence-me-value">5</div>
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 10px; color: var(--cyan-light); font-weight: 600;">Partner (1-10):</label>
+                        <input type="range" min="1" max="10" value="5" class="slider" id="thinking-intelligence-partner">
+                        <div style="text-align: center; margin-top: 8px; font-size: 1.2rem; font-weight: 700; color: var(--cyan-light);" id="thinking-intelligence-partner-value">5</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <div class="question-label">
+                    <span class="emoji">🏠</span>
+                    <span>Introverted (1) ← → Extroverted (10)</span>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+                    <div>
+                        <label style="display: block; margin-bottom: 10px; color: var(--accent-light); font-weight: 600;">Me (1-10):</label>
+                        <input type="range" min="1" max="10" value="5" class="slider" id="intro-extro-me">
+                        <div style="text-align: center; margin-top: 8px; font-size: 1.2rem; font-weight: 700; color: var(--accent-light);" id="intro-extro-me-value">5</div>
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 10px; color: var(--cyan-light); font-weight: 600;">Partner (1-10):</label>
+                        <input type="range" min="1" max="10" value="5" class="slider" id="intro-extro-partner">
+                        <div style="text-align: center; margin-top: 8px; font-size: 1.2rem; font-weight: 700; color: var(--cyan-light);" id="intro-extro-partner-value">5</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <div class="question-label">
+                    <span class="emoji">💝</span>
+                    <span>Kindness (1) ← → Strictness (10)</span>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+                    <div>
+                        <label style="display: block; margin-bottom: 10px; color: var(--accent-light); font-weight: 600;">Me (1-10):</label>
+                        <input type="range" min="1" max="10" value="5" class="slider" id="kind-strict-me">
+                        <div style="text-align: center; margin-top: 8px; font-size: 1.2rem; font-weight: 700; color: var(--accent-light);" id="kind-strict-me-value">5</div>
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 10px; color: var(--cyan-light); font-weight: 600;">Partner (1-10):</label>
+                        <input type="range" min="1" max="10" value="5" class="slider" id="kind-strict-partner">
+                        <div style="text-align: center; margin-top: 8px; font-size: 1.2rem; font-weight: 700; color: var(--cyan-light);" id="kind-strict-partner-value">5</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <div class="question-label">
+                    <span class="emoji">👑</span>
+                    <span>Followership (1) ← → Leadership (10)</span>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+                    <div>
+                        <label style="display: block; margin-bottom: 10px; color: var(--accent-light); font-weight: 600;">Me (1-10):</label>
+                        <input type="range" min="1" max="10" value="5" class="slider" id="follow-lead-me">
+                        <div style="text-align: center; margin-top: 8px; font-size: 1.2rem; font-weight: 700; color: var(--accent-light);" id="follow-lead-me-value">5</div>
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 10px; color: var(--cyan-light); font-weight: 600;">Partner (1-10):</label>
+                        <input type="range" min="1" max="10" value="5" class="slider" id="follow-lead-partner">
+                        <div style="text-align: center; margin-top: 8px; font-size: 1.2rem; font-weight: 700; color: var(--cyan-light);" id="follow-lead-partner-value">5</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <div class="question-label">
+                    <span class="emoji">🌡️</span>
+                    <span>Calm (1) ← → Intense (10) - Personality Temperature</span>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+                    <div>
+                        <label style="display: block; margin-bottom: 10px; color: var(--accent-light); font-weight: 600;">Me (1-10):</label>
+                        <input type="range" min="1" max="10" value="5" class="slider" id="calm-intense-me">
+                        <div style="text-align: center; margin-top: 8px; font-size: 1.2rem; font-weight: 700; color: var(--accent-light);" id="calm-intense-me-value">5</div>
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 10px; color: var(--cyan-light); font-weight: 600;">Partner (1-10):</label>
+                        <input type="range" min="1" max="10" value="5" class="slider" id="calm-intense-partner">
+                        <div style="text-align: center; margin-top: 8px; font-size: 1.2rem; font-weight: 700; color: var(--cyan-light);" id="calm-intense-partner-value">5</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <div class="question-label">
+                    <span class="emoji">🎯</span>
+                    <span>Sensitive (1) ← → Insensitive (10) - to Others</span>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+                    <div>
+                        <label style="display: block; margin-bottom: 10px; color: var(--accent-light); font-weight: 600;">Me (1-10):</label>
+                        <input type="range" min="1" max="10" value="5" class="slider" id="sensitive-insensitive-me">
+                        <div style="text-align: center; margin-top: 8px; font-size: 1.2rem; font-weight: 700; color: var(--accent-light);" id="sensitive-insensitive-me-value">5</div>
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 10px; color: var(--cyan-light); font-weight: 600;">Partner (1-10):</label>
+                        <input type="range" min="1" max="10" value="5" class="slider" id="sensitive-insensitive-partner">
+                        <div style="text-align: center; margin-top: 8px; font-size: 1.2rem; font-weight: 700; color: var(--cyan-light);" id="sensitive-insensitive-partner-value">5</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <div class="question-label">
+                    <span class="emoji">⚡</span>
+                    <span>Passive (1) ← → Active (10) - Movement/Dynamic</span>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+                    <div>
+                        <label style="display: block; margin-bottom: 10px; color: var(--accent-light); font-weight: 600;">Me (1-10):</label>
+                        <input type="range" min="1" max="10" value="5" class="slider" id="passive-active-me">
+                        <div style="text-align: center; margin-top: 8px; font-size: 1.2rem; font-weight: 700; color: var(--accent-light);" id="passive-active-me-value">5</div>
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 10px; color: var(--cyan-light); font-weight: 600;">Partner (1-10):</label>
+                        <input type="range" min="1" max="10" value="5" class="slider" id="passive-active-partner">
+                        <div style="text-align: center; margin-top: 8px; font-size: 1.2rem; font-weight: 700; color: var(--cyan-light);" id="passive-active-partner-value">5</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <div class="question-label">
+                    <span class="emoji">💰</span>
+                    <span>Stingy (1) ← → Generous (10)</span>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+                    <div>
+                        <label style="display: block; margin-bottom: 10px; color: var(--accent-light); font-weight: 600;">Me (1-10):</label>
+                        <input type="range" min="1" max="10" value="5" class="slider" id="stingy-generous-me">
+                        <div style="text-align: center; margin-top: 8px; font-size: 1.2rem; font-weight: 700; color: var(--accent-light);" id="stingy-generous-me-value">5</div>
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 10px; color: var(--cyan-light); font-weight: 600;">Partner (1-10):</label>
+                        <input type="range" min="1" max="10" value="5" class="slider" id="stingy-generous-partner">
+                        <div style="text-align: center; margin-top: 8px; font-size: 1.2rem; font-weight: 700; color: var(--cyan-light);" id="stingy-generous-partner-value">5</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <div class="question-label">
+                    <span class="emoji">👥</span>
+                    <span>People-Oriented (1) ← → Task-Oriented (10)</span>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+                    <div>
+                        <label style="display: block; margin-bottom: 10px; color: var(--accent-light); font-weight: 600;">Me (1-10):</label>
+                        <input type="range" min="1" max="10" value="5" class="slider" id="people-Tasks-me">
+                        <div style="text-align: center; margin-top: 8px; font-size: 1.2rem; font-weight: 700; color: var(--accent-light);" id="people-Tasks-me-value">5</div>
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 10px; color: var(--cyan-light); font-weight: 600;">Partner (1-10):</label>
+                        <input type="range" min="1" max="10" value="5" class="slider" id="people-Tasks-partner">
+                        <div style="text-align: center; margin-top: 8px; font-size: 1.2rem; font-weight: 700; color: var(--cyan-light);" id="people-Tasks-partner-value">5</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <div class="question-label">
+                    <span class="emoji">🌹</span>
+                    <span>Romantic (1) ← → Practical/Realistic (10)</span>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+                    <div>
+                        <label style="display: block; margin-bottom: 10px; color: var(--accent-light); font-weight: 600;">Me (1-10):</label>
+                        <input type="range" min="1" max="10" value="5" class="slider" id="romantic-practical-me">
+                        <div style="text-align: center; margin-top: 8px; font-size: 1.2rem; font-weight: 700; color: var(--accent-light);" id="romantic-practical-me-value">5</div>
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 10px; color: var(--cyan-light); font-weight: 600;">Partner (1-10):</label>
+                        <input type="range" min="1" max="10" value="5" class="slider" id="romantic-practical-partner">
+                        <div style="text-align: center; margin-top: 8px; font-size: 1.2rem; font-weight: 700; color: var(--cyan-light);" id="romantic-practical-partner-value">5</div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 style="text-align: center; margin: 40px 0 30px; color: var(--accent-light); font-size: 1.5rem;">🌍 Part 3: Social Characteristics (Rate 1-10)</h2>
+
+            <div class="question-group">
+                <div class="question-label">
+                    <span class="emoji">🎓</span>
+                    <span>Cultural/Social Level (Low 1 ← → High 10)</span>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+                    <div>
+                        <label style="display: block; margin-bottom: 10px; color: var(--accent-light); font-weight: 600;">Me (1-10):</label>
+                        <input type="range" min="1" max="10" value="5" class="slider" id="cultural-level-me">
+                        <div style="text-align: center; margin-top: 8px; font-size: 1.2rem; font-weight: 700; color: var(--accent-light);" id="cultural-level-me-value">5</div>
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 10px; color: var(--cyan-light); font-weight: 600;">Partner (1-10):</label>
+                        <input type="range" min="1" max="10" value="5" class="slider" id="cultural-level-partner">
+                        <div style="text-align: center; margin-top: 8px; font-size: 1.2rem; font-weight: 700; color: var(--cyan-light);" id="cultural-level-partner-value">5</div>
+                    </div>
+                </div>
+                <p style="margin-top: 12px; font-size: 0.9rem; color: var(--text-muted); font-style: italic;">This reflects daily practices: eating, drinking, thinking, shopping, social interaction style</p>
+            </div>
+
+            <button class="calculate-btn" onclick="calculateCompatibility()">Calculate Compatibility!</button>
+        </div>
+
+        <div class="results" id="results">
+            <div class="compatibility-score">
+                <div class="score-number" id="scoreNumber">0%</div>
+                <div class="score-label">Compatibility Score</div>
+                <div class="score-message" id="scoreMessage">Loading your destiny...</div>
+            </div>
+
+            <div class="breakdown">
+                <h3>📊 Compatibility Breakdown</h3>
+                <div id="breakdownContent"></div>
+            </div>
+
+            <div class="breakdown">
+                <h3>💡 Spiritual Insights</h3>
+                <div id="insightsContent"></div>
+            </div>
+
+            <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+                <button class="reset-btn" onclick="resetTest()" style="flex: 1; min-width: 200px;">🔄 Take Test Again</button>
+                <button class="reset-btn" onclick="shareResults()" style="flex: 1; min-width: 200px; background: linear-gradient(135deg, var(--cyan), var(--cyan-light)); box-shadow: 0 4px 16px rgba(6, 182, 212, 0.4);">📤 Share Results</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = {
+            'god-relationship': { name: 'Living Relationship with God', category: 'spiritual' },
+            'spiritual-openness': { name: 'Spiritual Openness', category: 'spiritual' },
+            'service-giving': { name: 'Service & Giving', category: 'spiritual' },
+            'vision-calling': { name: 'Vision & Calling', category: 'spiritual' },
+            'emotional-rational': { name: 'Emotional vs Rational', category: 'psychological' },
+            'impulsive-analytical': { name: 'Impulsive vs Analytical', category: 'psychological' },
+            'thinking-intelligence': { name: 'Thinking Speed vs Intelligence', category: 'psychological' },
+            'intro-extro': { name: 'Introverted vs Extroverted', category: 'psychological' },
+            'kind-strict': { name: 'Kindness vs Strictness', category: 'psychological' },
+            'follow-lead': { name: 'Followership vs Leadership', category: 'psychological' },
+            'calm-intense': { name: 'Calm vs Intense', category: 'psychological' },
+            'sensitive-insensitive': { name: 'Sensitive vs Insensitive', category: 'psychological' },
+            'passive-active': { name: 'Passive vs Active', category: 'psychological' },
+            'stingy-generous': { name: 'Stingy vs Generous', category: 'psychological' },
+            'people-Tasks': { name: 'People vs Task Oriented', category: 'psychological' },
+            'romantic-practical': { name: 'Romantic vs Practical', category: 'psychological' },
+            'cultural-level': { name: 'Cultural/Social Level', category: 'social' }
+        };
+
+        // Initialize all sliders
+        Object.keys(questions).forEach(q => {
+            const meSlider = document.getElementById(q + '-me');
+            const partnerSlider = document.getElementById(q + '-partner');
+            const meValue = document.getElementById(q + '-me-value');
+            const partnerValue = document.getElementById(q + '-partner-value');
+
+            if (meSlider) {
+                meSlider.addEventListener('input', function() {
+                    meValue.textContent = this.value;
+                });
+            }
+
+            if (partnerSlider) {
+                partnerSlider.addEventListener('input', function() {
+                    partnerValue.textContent = this.value;
+                });
+            }
+        });
+
+        function calculateCompatibility() {
+            const categoryScores = {};
+            let totalCompatibility = 0;
+            let totalQuestions = 0;
+
+            Object.keys(questions).forEach(q => {
+                const meSlider = document.getElementById(q + '-me');
+                const partnerSlider = document.getElementById(q + '-partner');
+                
+                if (!meSlider || !partnerSlider) return;
+
+                const meScore = parseInt(meSlider.value);
+                const partnerScore = parseInt(partnerSlider.value);
+                
+                // Calculate compatibility: closer scores = higher compatibility
+                // Difference of 0 = 100% match, difference of 9 = 0% match
+                const difference = Math.abs(meScore - partnerScore);
+                const compatibility = Math.max(0, 100 - (difference * 11.11)); // Scale to 0-100%
+                
+                categoryScores[q] = {
+                    me: meScore,
+                    partner: partnerScore,
+                    difference: difference,
+                    compatibility: Math.round(compatibility)
+                };
+
+                totalCompatibility += compatibility;
+                totalQuestions++;
+            });
+
+            const overallCompatibility = Math.round(totalCompatibility / totalQuestions);
+
+            // Display score
+            document.getElementById('scoreNumber').textContent = overallCompatibility + '%';
+            
+            // Get message
+            const message = getCompatibilityMessage(overallCompatibility);
+            document.getElementById('scoreMessage').textContent = message;
+
+            // Generate breakdown
+            generateBreakdown(categoryScores);
+
+            // Generate insights
+            generateInsights(categoryScores, overallCompatibility);
+
+            // Show results
+            document.getElementById('results').classList.add('show');
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function getCompatibilityMessage(score) {
+            if (score >= 90) {
+                return 'Excellently Aligned! You share strong spiritual foundations in Christ. "Two are better than one" - Ecclesiastes 4:9 ✝️';
+            } else if (score >= 75) {
+                return 'Strong Spiritual Match! You walk together in faith and share similar values. "Iron sharpens iron" - Proverbs 27:17 ⚔️';
+            } else if (score >= 60) {
+                return 'Good Compatibility! You share core faith values with room to grow together in Christ. 🙏';
+            } else if (score >= 45) {
+                return 'Moderate Alignment! Different spiritual priorities, but with prayer and understanding, growth is possible. 💪';
+            } else if (score >= 30) {
+                return 'Spiritual Differences Present! Consider if these gaps align with your faith journey together. Seek wise counsel. ⚠️';
+            } else {
+                return 'Significant Spiritual Gap! Major differences in faith priorities. Prayer and honest conversation needed. 🙏';
+            }
+        }
+
+        function generateBreakdown(categoryScores) {
+            const breakdownDiv = document.getElementById('breakdownContent');
+            let html = '';
+
+            Object.keys(categoryScores).forEach(cat => {
+                const data = categoryScores[cat];
+                const questionName = questions[cat].name;
+                const compat = data.compatibility;
+                
+                html += `
+                    <div class="category-match">
+                        <h4>${questionName}</h4>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.9rem;">
+                            <span style="color: var(--accent-light);">Me: ${data.me}/10</span>
+                            <span style="color: var(--cyan-light);">Partner: ${data.partner}/10</span>
+                            <span style="color: var(--text-muted);">Diff: ${data.difference}</span>
+                        </div>
+                        <div class="match-bar">
+                            <div class="match-fill" style="width: ${compat}%"></div>
+                        </div>
+                        <div class="match-percentage">${compat}% Compatible</div>
+                    </div>
+                `;
+            });
+
+            breakdownDiv.innerHTML = html;
+
+            // Animate bars
+            setTimeout(() => {
+                document.querySelectorAll('.match-fill').forEach(bar => {
+                    const width = bar.style.width;
+                    bar.style.width = '0%';
+                    setTimeout(() => {
+                        bar.style.width = width;
+                    }, 100);
+                });
+            }, 100);
+        }
+
+        function generateInsights(categoryScores, totalScore) {
+            const insightsDiv = document.getElementById('insightsContent');
+            const insights = [];
+
+            // Find best and worst matches
+            let bestMatch = { cat: '', compat: 0 };
+            let worstMatch = { cat: '', compat: 100 };
+
+            Object.keys(categoryScores).forEach(cat => {
+                const compat = categoryScores[cat].compatibility;
+                if (compat > bestMatch.compat) {
+                    bestMatch = { cat, compat };
+                }
+                if (compat < worstMatch.compat) {
+                    worstMatch = { cat, compat };
+                }
+            });
+
+            // Best match insight
+            if (bestMatch.compat >= 80) {
+                insights.push(`<div class="funny-insight"><strong>⭐ Best Match:</strong> ${questions[bestMatch.cat].name} - ${bestMatch.compat}% compatible! You're perfectly aligned here! 🙌</div>`);
+            }
+
+            // Worst match insight
+            if (worstMatch.compat <= 30) {
+                const worstData = categoryScores[worstMatch.cat];
+                insights.push(`<div class="funny-insight"><strong>⚠️ Biggest Gap:</strong> ${questions[worstMatch.cat].name} - Only ${worstMatch.compat}% compatible (You: ${worstData.me}/10, Partner: ${worstData.partner}/10). This needs attention! 💬</div>`);
+            }
+
+            // Spiritual compatibility insights
+            const spiritualCats = Object.keys(categoryScores).filter(cat => questions[cat].category === 'spiritual');
+            const avgSpiritual = spiritualCats.reduce((sum, cat) => sum + categoryScores[cat].compatibility, 0) / spiritualCats.length;
+            
+            if (avgSpiritual >= 80) {
+                insights.push('<div class="funny-insight"><strong>💒 Spiritual Harmony:</strong> Excellent spiritual alignment! You share strong foundations in Christ. "Two are better than one" - Ecclesiastes 4:9 ✝️</div>');
+            } else if (avgSpiritual <= 50) {
+                insights.push('<div class="funny-insight"><strong>💒 Spiritual Differences:</strong> Significant gaps in spiritual characteristics. Pray together and seek God\'s guidance. Spiritual unity is foundational! 🙏</div>');
+            }
+
+            // Psychological compatibility insights
+            const psychCats = Object.keys(categoryScores).filter(cat => questions[cat].category === 'psychological');
+            const avgPsych = psychCats.reduce((sum, cat) => sum + categoryScores[cat].compatibility, 0) / psychCats.length;
+            
+            if (avgPsych >= 75) {
+                insights.push('<div class="funny-insight"><strong>🧠 Psychological Match:</strong> Great personality compatibility! You understand each other\'s ways of thinking and relating. This helps daily life together! 💪</div>');
+            } else if (avgPsych <= 50) {
+                insights.push('<div class="funny-insight"><strong>🧠 Personality Differences:</strong> Different psychological profiles. This can complement, but requires understanding and patience. Communication is key! 💬</div>');
+            }
+
+            // Social compatibility
+            const socialData = categoryScores['cultural-level'];
+            if (socialData.compatibility >= 80) {
+                insights.push('<div class="funny-insight"><strong>🎓 Social Harmony:</strong> Similar cultural/social levels! Daily life will flow smoothly - eating, socializing, and lifestyle match well! 🌟</div>');
+            } else if (socialData.compatibility <= 50) {
+                insights.push('<div class="funny-insight"><strong>🎓 Cultural Gap:</strong> Different social/cultural levels. This affects daily life deeply. Consider if this gap is manageable or if growth is needed! 📚</div>');
+            }
+
+            // Specific trait insights
+            const emotionalData = categoryScores['emotional-rational'];
+            if (emotionalData.difference >= 5) {
+                insights.push('<div class="funny-insight"><strong>💭 Heart vs Head:</strong> One is emotional, one is rational! This can balance each other beautifully - just communicate your decision-making processes! 🤝</div>');
+            }
+
+            const introExtroData = categoryScores['intro-extro'];
+            if (introExtroData.difference >= 5) {
+                insights.push('<div class="funny-insight"><strong>🏠 Social Energy:</strong> Classic introvert-extrovert pairing! Respect each other\'s needs: one needs recharge time, one needs social time. Balance is key! ⚖️</div>');
+            }
+
+            const romanticData = categoryScores['romantic-practical'];
+            if (romanticData.difference >= 5) {
+                insights.push('<div class="funny-insight"><strong>🌹 Romance vs Reality:</strong> One is romantic, one is practical! Romance brings sparkle, practicality brings stability. Blend both! 💐</div>');
+            }
+
+            // Overall compatibility insight
+            if (totalScore >= 85) {
+                insights.push('<div class="funny-insight"><strong>✝️ Excellent Match!</strong> Strong compatibility across all dimensions! You\'re like "iron sharpening iron" - Proverbs 27:17. This looks very promising! 🙏</div>');
+            } else if (totalScore >= 70) {
+                insights.push('<div class="funny-insight"><strong>🙏 Good Foundation:</strong> Solid compatibility! You share important core values. With communication and growth, this can work beautifully! "Two are better than one" - Ecclesiastes 4:9</div>');
+            } else if (totalScore >= 55) {
+                insights.push('<div class="funny-insight"><strong>💪 Moderate Match:</strong> Some differences exist, but not insurmountable. Focus on areas of alignment and work on understanding differences. Prayer and patience needed! ⚠️</div>');
+            } else {
+                insights.push('<div class="funny-insight"><strong>⚠️ Significant Differences:</strong> Major gaps in compatibility. Pray together, seek wise counsel, and honestly evaluate if you\'re truly "helpmates" for each other. "Trust in the Lord" - Proverbs 3:5</div>');
+            }
+
+            if (insights.length === 0) {
+                insights.push('<div class="funny-insight"><strong>💡 Keep Evaluating:</strong> Take time to know yourself and each other. The School of Christ teaches us to seek God\'s will in choosing a life partner. "Seek first the kingdom of God" - Matthew 6:33</div>');
+            }
+
+            insightsDiv.innerHTML = insights.join('');
+        }
+
+        function resetTest() {
+            // Reset all sliders to 5
+            Object.keys(questions).forEach(q => {
+                const meSlider = document.getElementById(q + '-me');
+                const partnerSlider = document.getElementById(q + '-partner');
+                const meValue = document.getElementById(q + '-me-value');
+                const partnerValue = document.getElementById(q + '-partner-value');
+                
+                if (meSlider) {
+                    meSlider.value = 5;
+                    if (meValue) meValue.textContent = '5';
+                }
+                if (partnerSlider) {
+                    partnerSlider.value = 5;
+                    if (partnerValue) partnerValue.textContent = '5';
+                }
+            });
+            
+            document.getElementById('results').classList.remove('show');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function shareResults() {
+            const score = document.getElementById('scoreNumber').textContent;
+            const message = document.getElementById('scoreMessage').textContent;
+            const shareText = `Check out my compatibility score: ${score} - ${message}`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'My Compatibility Test Results',
+                    text: shareText,
+                    url: window.location.href
+                }).catch(err => console.log('Error sharing', err));
+            } else {
+                // Fallback: copy to clipboard
+                navigator.clipboard.writeText(shareText).then(() => {
+                    alert('Results copied to clipboard! 📋\n\n' + shareText);
+                }).catch(() => {
+                    prompt('Copy this text:', shareText);
+                });
+            }
+        }
+    </script>
+</body>
+</html>
